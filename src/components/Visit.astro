@@ -33,15 +33,13 @@ import { business } from '../data/business';
 			<div>
 				<dt class="font-bold">Hours</dt>
 				{
-					business.hours.length > 0 ? (
-						business.hours.map((h) => (
-							<dd class="mt-1">
-								{h.days}, {h.time}
-							</dd>
-						))
-					) : (
-						<dd class="mt-1">Call before you head over to check when we're open.</dd>
-					)
+					business.hours.map((h) => (
+						<dd class="mt-1">
+							{h.days}
+							<br />
+							<span class="text-haze">{h.time}</span>
+						</dd>
+					))
 				}
 			</div>
 		</dl>

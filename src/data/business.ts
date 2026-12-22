@@ -13,12 +13,12 @@ export const business = {
 	directionsHref:
 		'https://www.google.com/maps/dir/?api=1&destination=' +
 		encodeURIComponent('Mike Durham Auto, 224 W Main St, Central, SC 29630'),
-	/**
-	 * TODO (confirm with owner): opening hours, e.g.
-	 * [{ days: 'Monday to Friday', time: '8am to 5pm' }]
-	 * While empty, the site asks people to call ahead instead.
-	 */
-	hours: [] as { days: string; time: string }[],
+	/** Shown in the visit section. Keep `openingHours` (read by search engines) in step. */
+	hours: [
+		{ days: 'Monday to Friday', time: '8 am to 5 pm' },
+		{ days: 'Saturday and Sunday', time: 'Closed' },
+	],
+	openingHours: 'Mo-Fr 08:00-17:00',
 };
 
 /**
