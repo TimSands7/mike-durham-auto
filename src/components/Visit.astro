@@ -1,0 +1,48 @@
+---
+import { Picture } from 'astro:assets';
+import photo from '../assets/pexels-cottonbro-4489735.jpg';
+import { business } from '../data/business';
+---
+
+<section id="visit" class="grid bg-panel lg:grid-cols-2">
+	<Picture
+		src={photo}
+		formats={['avif', 'webp']}
+		widths={[640, 960, 1440]}
+		sizes="(min-width: 1024px) 50vw, 100vw"
+		alt="A garage at the end of the day, with a red tool cart in the middle of the floor"
+		class="h-80 w-full object-cover object-[50%_62%] sm:h-112 lg:h-full lg:max-h-[46rem]"
+	/>
+	<div class="flex flex-col justify-center px-5 py-16 sm:px-8 lg:px-16 lg:py-24">
+		<h2>Call Mike or come by the shop</h2>
+		<a
+			href={business.phoneHref}
+			class="mt-8 self-start text-[clamp(2rem,4.4vw,3.5rem)] leading-tight font-bold tracking-tight whitespace-nowrap underline decoration-toolbox decoration-4 underline-offset-8 hover:decoration-tube"
+		>
+			{business.phone}
+		</a>
+		<dl class="mt-10 grid gap-8 sm:grid-cols-2">
+			<div>
+				<dt class="font-bold">Address</dt>
+				<dd class="mt-1">
+					<address class="not-italic">
+						{business.street}<br />{business.city}, {business.state} {business.zip}
+					</address>
+				</dd>
+			</div>
+			<div>
+				<dt class="font-bold">Hours</dt>
+				{
+					business.hours.map((h) => (
+						<dd class="mt-1">
+							{h.days}
+							<br />
+							<span class="text-haze">{h.time}</span>
+						</dd>
+					))
+				}
+			</div>
+		</dl>
+		<a href={business.directionsHref} class="btn-line mt-9 self-start">Get directions</a>
+	</div>
+</section>

@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import photo from '../assets/pexels-cottonbro-4489729.jpg';
+import { business } from '../data/business';
+---
+
+<section id="top" class="grid bg-pit lg:min-h-[min(46rem,calc(100svh-4.5rem))] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+	<div
+		class="order-2 flex flex-col justify-center px-5 py-10 sm:px-8 sm:py-14 lg:order-1 lg:pr-12 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]"
+	>
+		<h1 class="text-[clamp(2.4rem,4.5vw,4rem)] leading-[1.02]">
+			Honest car and truck repair in Central, SC
+		</h1>
+		<p class="mt-6 max-w-[36ch] text-lg text-haze">
+			Tell Mike what your vehicle is doing. He'll work to fix it correctly and keep the cost down.
+		</p>
+		<div class="mt-8 hidden flex-wrap gap-3 sm:flex">
+			<a href={business.phoneHref} class="btn-red">Call {business.phone}</a>
+			<a href={business.directionsHref} class="btn-line">Get directions</a>
+		</div>
+		<p class="mt-8 text-haze">{business.street}, {business.city}, {business.state} {business.zip}</p>
+	</div>
+	<div class="relative order-1 h-[42svh] min-h-64 lg:order-2 lg:h-auto">
+		<Picture
+			src={photo}
+			formats={['avif', 'webp']}
+			widths={[640, 960, 1440, 2000]}
+			sizes="(min-width: 1024px) 75vw, 100vw"
+			alt="A mechanic in blue coveralls working on the front brake of a truck on a lift"
+			loading="eager"
+			fetchpriority="high"
+			class="absolute inset-0 size-full object-cover object-[62%_50%]"
+		/>
+	</div>
+</section>

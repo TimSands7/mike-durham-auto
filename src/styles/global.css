@@ -1,1 +1,65 @@
 @import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+	--font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+
+	/* Taken from the shop photos: painted steel, tube light, toolbox red */
+	--color-pit: #192023;
+	--color-steel: #242d31;
+	--color-panel: #313c41;
+	--color-seam: #4b585e;
+	--color-haze: #b7c2c4;
+	--color-tube: #f1f5f3;
+	--color-concrete: #d5dbd8;
+	--color-toolbox: #c4301f;
+	--color-toolbox-deep: #a32516;
+
+	--container-site: 80rem;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 5.5rem;
+	}
+	body {
+		@apply bg-steel text-tube font-sans text-[1.0625rem] leading-relaxed antialiased;
+	}
+	h1,
+	h2 {
+		font-stretch: 112%;
+		@apply font-bold text-balance tracking-[-0.025em];
+	}
+	h2 {
+		@apply text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06];
+	}
+	:focus-visible {
+		outline: 3px solid currentColor;
+		outline-offset: 3px;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		::before,
+		::after {
+			transition: none !important;
+		}
+	}
+}
+
+@utility wrap {
+	@apply mx-auto w-full max-w-site px-5 sm:px-8;
+}
+
+@utility btn {
+	@apply inline-flex min-h-12 items-center justify-center rounded-md px-6 py-3 font-semibold whitespace-nowrap transition-colors;
+}
+@utility btn-red {
+	@apply btn bg-toolbox text-white hover:bg-toolbox-deep;
+}
+@utility btn-line {
+	@apply btn border border-haze/50 text-tube hover:border-tube hover:bg-tube/10;
+}

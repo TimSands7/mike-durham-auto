@@ -1,0 +1,36 @@
+---
+import { Picture } from 'astro:assets';
+import photo from '../assets/pexels-cottonbro-4489776.jpg';
+import { reviews } from '../data/business';
+---
+
+<section id="reviews" class="py-20 lg:py-28">
+	<div class="wrap">
+		<h2 class="max-w-[18ch]">Customers keep coming back to Mike</h2>
+
+		<div class="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+			<blockquote class="self-center text-[clamp(1.35rem,2.3vw,1.95rem)] leading-[1.38] font-medium text-pretty">
+				<p>“{reviews.featured}”</p>
+				<footer class="mt-6 text-base font-normal text-haze">Customer of nearly 10 years, Greenville</footer>
+			</blockquote>
+			<Picture
+				src={photo}
+				formats={['avif', 'webp']}
+				widths={[480, 800, 1200]}
+				sizes="(min-width: 1024px) 40vw, 100vw"
+				alt="Two mechanics at their workbenches under tube lights"
+				class="aspect-4/3 w-full rounded-lg object-cover object-[35%_50%] lg:aspect-square"
+			/>
+		</div>
+
+		<div class="mt-12 grid gap-10 border-t border-seam pt-10 md:grid-cols-2 md:gap-14 lg:mt-16 lg:pt-12">
+			{
+				reviews.others.map((quote) => (
+					<blockquote class="max-w-[58ch] text-lg text-pretty text-haze">
+						<p>“{quote}”</p>
+					</blockquote>
+				))
+			}
+		</div>
+	</div>
+</section>

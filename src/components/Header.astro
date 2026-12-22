@@ -1,0 +1,32 @@
+---
+import { business } from '../data/business';
+const links = [
+	{ href: '#reviews', label: 'Reviews' },
+	{ href: '#symptoms', label: "What's it doing?" },
+	{ href: '#visit', label: 'Find the shop' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-seam/60 bg-pit">
+	<div class="wrap flex h-18 items-center justify-between gap-6">
+		<a href="#top" class="py-2 whitespace-nowrap text-lg leading-tight font-extrabold tracking-tight [font-stretch:115%] sm:text-xl">
+			{business.name}
+		</a>
+		<div class="flex items-center gap-8">
+			<nav aria-label="Main" class="hidden lg:block">
+				<ul class="flex gap-7">
+					{
+						links.map((link) => (
+							<li>
+								<a href={link.href} class="py-3 text-haze transition-colors hover:text-tube">
+									{link.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+			<a href={business.phoneHref} class="btn-red hidden px-5 sm:inline-flex">{business.phone}</a>
+		</div>
+	</div>
+</header>
