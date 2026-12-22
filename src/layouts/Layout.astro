@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import { business, isDemo } from '../data/business';
+
+interface Props {
+	title: string;
+	description: string;
+}
+const { title, description } = Astro.props;
+
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': 'AutoRepair',
+	name: business.name,
+	telephone: '+1-864-639-3400',
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: business.street,
+		addressLocality: business.city,
+		addressRegion: business.state,
+		postalCode: business.zip,
+		addressCountry: 'US',
+	},
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{isDemo && <meta name="robots" content="noindex, nofollow" />}
+		<meta name="theme-color" content="#192023" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<meta name="generator" content={Astro.generator} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+	</head>
+	<body>
+		<a
+			href="#main"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-tube focus:px-4 focus:py-3 focus:text-pit"
+			>Skip to content</a
+		>
+		<slot />
+	</body>
+</html>
